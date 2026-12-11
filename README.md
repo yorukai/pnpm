@@ -22,8 +22,8 @@ This repository automatically builds and publishes Docker images for the latest 
 | `latest-alpine` | latest | newest | Alpine |
 | `node26` / `node26-alpine` | latest | specified | Debian / Alpine |
 | `12-node26` / `12-node26-alpine` | latest 12.x | specified | Debian / Alpine |
-| `12.28.0-node26` / `12.28.0-node26-alpine` | `12.28.0` | specified | Debian / Alpine |
-| `12`, `12.28.0` (+ `-alpine`) | latest 12.x / exact | newest | Debian / Alpine |
+| `12.29.0-node26` / `12.29.0-node26-alpine` | `12.29.0` | specified | Debian / Alpine |
+| `12`, `12.29.0` (+ `-alpine`) | latest 12.x / exact | newest | Debian / Alpine |
 
 ### Example Usage
 
@@ -31,7 +31,7 @@ This repository automatically builds and publishes Docker images for the latest 
 docker pull ghcr.io/yorukai/pnpm:latest
 docker pull ghcr.io/yorukai/pnpm:node26-alpine
 docker pull ghcr.io/yorukai/pnpm:12-node26
-docker pull ghcr.io/yorukai/pnpm:12.28.0-alpine
+docker pull ghcr.io/yorukai/pnpm:12.29.0-alpine
 ```
 
 ## Workflow Overview
@@ -39,7 +39,7 @@ docker pull ghcr.io/yorukai/pnpm:12.28.0-alpine
 1. Fetches the latest `pnpm` release tag from GitHub.
 2. Fetches all non-EOL Node.js versions from <https://endoflife.date/api/nodejs.json>.
 3. Builds Debian and Alpine images for each Node.js version in parallel (skipped if all tags already exist).
-4. The newest Node.js version additionally gets the version-only tags (`latest`, `12`, `12.28.0`, and `-alpine` variants).
+4. The newest Node.js version additionally gets the version-only tags (`latest`, `12`, `12.29.0`, and `-alpine` variants).
 5. Renders `README.md` from `templates/README.md` via `scripts/update-readme.py` and commits it.
 
 ## Supported Node.js Versions
@@ -48,11 +48,11 @@ Built for every non-EOL Node.js version (22, 24, 26).
 
 | Node.js (cycle) | Latest | Status |
 |-----------------|--------|--------|
-| 26 | 26.14.0 | ![LTS](https://img.shields.io/badge/LTS-blue) |
+| 26 | 26.15.0 | ![LTS](https://img.shields.io/badge/LTS-blue) |
 | 25 | 25.9.0 | ![EOL](https://img.shields.io/badge/EOL-red) |
-| 24 | 24.23.0 | ![LTS](https://img.shields.io/badge/LTS-lightgrey) |
+| 24 | 24.24.0 | ![LTS](https://img.shields.io/badge/LTS-lightgrey) |
 | 23 | 23.11.1 | ![EOL](https://img.shields.io/badge/EOL-red) |
-| 22 | 22.23.5 | ![LTS](https://img.shields.io/badge/LTS-lightgrey) |
+| 22 | 22.24.0 | ![LTS](https://img.shields.io/badge/LTS-lightgrey) |
 | 21 | 21.7.3 | ![EOL](https://img.shields.io/badge/EOL-red) |
 | 20 | 20.20.2 | ![EOL](https://img.shields.io/badge/EOL-red) |
 
